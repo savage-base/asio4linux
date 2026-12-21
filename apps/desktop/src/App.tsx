@@ -1,7 +1,8 @@
 import { AlertTriangle, Loader2, RefreshCw, Terminal } from "lucide-react";
 import { useEffect } from "react";
 import { DraftBar } from "./components/DraftBar";
-import { BrandMark, Sidebar } from "./components/Sidebar";
+import { Sidebar } from "./components/Sidebar";
+import logoUrl from "./assets/asio4linux-logo.png";
 import { Toasts } from "./components/Toasts";
 import { Topbar } from "./components/Topbar";
 import { Button, CodeBlock } from "./components/ui";
@@ -22,11 +23,10 @@ function BootScreen() {
   return (
     <div className="app-bg flex h-screen w-screen flex-col items-center justify-center">
       <div className="relative">
-        <div className="absolute inset-0 -m-8 rounded-full bg-azure/20 blur-3xl" />
-        <div className="relative"><BrandMark size={64} /></div>
+        <div className="absolute inset-0 -m-10 rounded-full bg-azure/20 blur-3xl" />
+        <img src={logoUrl} alt="ASIO4LINUX — Pro Audio Engine" className="relative h-auto w-[360px] max-w-[82vw] select-none" draggable={false} />
       </div>
-      <div className="mt-7 text-[20px] font-semibold tracking-[0.08em] text-snow">ASIO4LINUX</div>
-      <div className="mt-1.5 flex items-center gap-2 text-[12.5px] text-fog">
+      <div className="mt-8 flex items-center gap-2 text-[12.5px] text-fog">
         <Loader2 size={14} className="spin-slow text-azure2" />
         Connecting to the audio engine daemon…
       </div>
@@ -43,12 +43,9 @@ function OfflineScreen({ message, bridgeError, onRetry, booting }: { message: st
       <div className="w-full max-w-[620px]">
         <div className="panel relative overflow-hidden p-7">
           <div className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-rose/15 blur-3xl" />
-          <div className="relative flex items-center gap-4">
-            <BrandMark size={46} />
-            <div>
-              <div className="eyebrow mb-1">ASIO4LINUX</div>
-              <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-snow">Engine service offline</h1>
-            </div>
+          <div className="relative">
+            <img src={logoUrl} alt="ASIO4LINUX — Pro Audio Engine" className="h-auto w-[270px] max-w-full select-none" draggable={false} />
+            <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-snow">Engine service offline</h1>
           </div>
           <div className="relative mt-5 flex items-start gap-3 rounded-xl border border-[#74283a]/55 bg-[#2e1019]/55 px-4 py-3.5">
             <AlertTriangle size={17} className="mt-0.5 shrink-0 text-rose" />

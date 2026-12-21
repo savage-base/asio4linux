@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { backendShort, cls, engineStatusLabel, fmtMs } from "../lib/format";
 import { useApp, type PageId } from "../lib/store";
+import logoUrl from "../assets/asio4linux-logo.png";
 
 const NAV: { section: string; items: { id: PageId; label: string; icon: LucideIcon }[] }[] = [
   {
@@ -35,19 +36,6 @@ const NAV: { section: string; items: { id: PageId; label: string; icon: LucideIc
   },
 ];
 
-export function BrandMark({ size = 36 }: { size?: number }) {
-  return (
-    <div
-      className="relative grid shrink-0 place-items-center overflow-hidden rounded-[11px] border border-[#6ea3ff]/40 bg-gradient-to-br from-[#5f9bff] via-[#2f67e0] to-[#132c70] shadow-[0_0_26px_-6px_rgba(79,141,255,0.85),inset_0_1px_0_rgba(255,255,255,0.35)]"
-      style={{ width: size, height: size }}
-    >
-      <svg width={size * 0.66} height={size * 0.66} viewBox="0 0 24 24" fill="none" aria-hidden>
-        <path d="M4 14.5h2.2l1.6-7 2.4 11 2.5-14 2.4 10 1.6-5H20" stroke="white" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent" />
-    </div>
-  );
-}
 
 export function Sidebar() {
   const { page, setPage, telemetry, config } = useApp();
@@ -64,12 +52,13 @@ export function Sidebar() {
 
   return (
     <aside className="relative z-20 flex h-full w-[244px] shrink-0 flex-col border-r border-white/[0.06] bg-[#070b12]/90 backdrop-blur-xl">
-      <div className="flex items-center gap-3 px-5 pb-5 pt-6">
-        <BrandMark size={38} />
-        <div className="min-w-0">
-          <div className="text-[15px] font-bold tracking-[0.06em] text-snow">ASIO4LINUX</div>
-          <div className="eyebrow mt-0.5 text-[9px] tracking-[0.2em] text-fog/80">Pro Audio Engine</div>
-        </div>
+      <div className="px-4 pb-4 pt-5">
+        <img
+          src={logoUrl}
+          alt="ASIO4LINUX — Pro Audio Engine"
+          className="h-auto w-full select-none drop-shadow-[0_0_22px_rgba(79,141,255,0.18)]"
+          draggable={false}
+        />
       </div>
 
       <nav className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
