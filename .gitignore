@@ -14,3 +14,7 @@ apps/desktop/src-tauri/gen/
 .idea/
 .vscode/
 *.swp
+
+# Archives / partial downloads
+*.zip
+*.part
