@@ -1,0 +1,16 @@
+# Rust build output
+/target
+**/target/
+
+# Frontend dependencies and build output
+node_modules/
+apps/desktop/dist/
+apps/desktop/src-tauri/gen/
+
+# Local runtime / editor files
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+*.swp

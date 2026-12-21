@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ASIO4LINUX
+GenericName=Professional Audio Engine Control Centre
+Comment=Low-latency PipeWire, ALSA and JACK audio engine, routing and diagnostics
+Exec=@BIN_DIR@/a4l-desktop
+TryExec=@BIN_DIR@/a4l-desktop
+Icon=@ICON_PATH@
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;Recorder;
+Keywords=audio;latency;pipewire;alsa;jack;asio;studio;routing;
+StartupNotify=true
+StartupWMClass=a4l-desktop

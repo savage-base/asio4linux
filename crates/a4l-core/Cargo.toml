@@ -1,0 +1,13 @@
+[package]
+name = "a4l-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared domain model, configuration, routing and wire protocol for ASIO4LINUX"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
