@@ -137,21 +137,21 @@ pub fn builtin_profiles(devices: &DeviceList) -> Vec<Profile> {
         ));
     }
 
-    // 3. DJ Master & Headphones ------------------------------------------------
+    // 3. Master & Headphones --------------------------------------------------
     {
         let mut cfg = EngineConfig::default();
         cfg.backend = BackendKind::PipeWire;
         cfg.sample_rate = 48_000;
         cfg.buffer_frames = 256;
         cfg.virtual_devices = vec![
-            vdev("dj_master", "DJ Master", VirtualKind::Input, 2),
-            vdev("dj_headphones", "DJ Headphones", VirtualKind::Input, 2),
+            vdev("master", "Master", VirtualKind::Input, 2),
+            vdev("headphones", "Headphones", VirtualKind::Input, 2),
         ];
         cfg.channel_names = names(&[
-            ("vin:dj_master:0", "Master Left"),
-            ("vin:dj_master:1", "Master Right"),
-            ("vin:dj_headphones:0", "Headphones Left"),
-            ("vin:dj_headphones:1", "Headphones Right"),
+            ("vin:master:0", "Master Left"),
+            ("vin:master:1", "Master Right"),
+            ("vin:headphones:0", "Headphones Left"),
+            ("vin:headphones:1", "Headphones Right"),
         ]);
         let primary = default_out;
         let secondary = primary.and_then(|p| secondary_output(devices, &p.id));
@@ -159,14 +159,14 @@ pub fn builtin_profiles(devices: &DeviceList) -> Vec<Profile> {
         if let Some(p) = primary {
             cfg.output_devices.push(p.id.clone());
             cfg.routing.connections.push(route(
-                virtual_input_id("dj_master", 0),
+                virtual_input_id("master", 0),
                 physical_output_id(&p.id, 0),
                 0.0,
             ));
             cfg.channel_names.insert(physical_output_id(&p.id, 0), "Master Out Left".to_string());
             if p.output_channels >= 2 {
                 cfg.routing.connections.push(route(
-                    virtual_input_id("dj_master", 1),
+                    virtual_input_id("master", 1),
                     physical_output_id(&p.id, 1),
                     0.0,
                 ));
@@ -176,14 +176,14 @@ pub fn builtin_profiles(devices: &DeviceList) -> Vec<Profile> {
         if let Some(s) = secondary {
             cfg.output_devices.push(s.id.clone());
             cfg.routing.connections.push(route(
-                virtual_input_id("dj_headphones", 0),
+                virtual_input_id("headphones", 0),
                 physical_output_id(&s.id, 0),
                 0.0,
             ));
             cfg.channel_names.insert(physical_output_id(&s.id, 0), "Headphones Out Left".to_string());
             if s.output_channels >= 2 {
                 cfg.routing.connections.push(route(
-                    virtual_input_id("dj_headphones", 1),
+                    virtual_input_id("headphones", 1),
                     physical_output_id(&s.id, 1),
                     0.0,
                 ));
@@ -192,16 +192,16 @@ pub fn builtin_profiles(devices: &DeviceList) -> Vec<Profile> {
         }
         let description = match (primary, secondary) {
             (Some(p), Some(s)) => format!(
-                "DJ dual-output setup. Applications play master audio into the DJ Master virtual input and cue/headphone audio into DJ Headphones. Master is routed to {} and headphones to {}. In your DJ application select “ASIO4LINUX Virtual Input: DJ Master” for the Master output and “ASIO4LINUX Virtual Input: DJ Headphones” for the Headphones output. Each route has its own gain in the Routing Matrix.",
+                "Dual-output setup for master and headphone cueing. Applications play master audio into the Master virtual input and cue/headphone audio into Headphones. Master is routed to {} and headphones to {}. In your audio application select “ASIO4LINUX Virtual Input: Master” for the Master output and “ASIO4LINUX Virtual Input: Headphones” for the Headphones output. Each route has its own gain in the Routing Matrix.",
                 p.name, s.name
             ),
             (Some(p), None) => format!(
-                "Only one usable playback device ({}) was found. DJ Master is routed to it, but a second stereo output is needed for separate headphones. Connect another output (for example the onboard headphone jack), refresh hardware, and route the DJ Headphones virtual input to it in the Routing Matrix.",
+                "Only one usable playback device ({}) was found. Master is routed to it, but a second stereo output is needed for separate headphones. Connect another output (for example the onboard headphone jack), refresh hardware, and route the Headphones virtual input to it in the Routing Matrix.",
                 p.name
             ),
-            _ => "No PipeWire playback device is currently available. Connect speaker and headphone outputs, then route DJ Master and DJ Headphones in the Routing Matrix.".to_string(),
+            _ => "No PipeWire playback device is currently available. Connect speaker and headphone outputs, then route Master and Headphones in the Routing Matrix.".to_string(),
         };
-        out.push(builtin_profile("dj-master-headphones", "DJ Master & Headphones", &description, cfg));
+        out.push(builtin_profile("master-headphones", "Master & Headphones", &description, cfg));
     }
 
     // 4. Recording Studio -----------------------------------------------------
@@ -587,7 +587,7 @@ mod tests {
         assert_eq!(p.len(), 7);
         assert!(p.iter().all(|x| x.builtin && x.id.starts_with("builtin:")));
         assert!(p.iter().any(|x| x.name == "DJ Studio"));
-        assert!(p.iter().any(|x| x.id == "builtin:dj-master-headphones"));
+        assert!(p.iter().any(|x| x.id == "builtin:master-headphones"));
     }
 
     #[test]

@@ -57,7 +57,7 @@ function profileStyle(p: Profile): { icon: React.ElementType; tone: Tone; box: s
   const id = p.id;
   if (id === "builtin:general-desktop") return { icon: MonitorSpeaker, tone: "azure", box: "border-[#274b85]/60 bg-[#10203a]/70 text-azure2" };
   if (id === "builtin:dj-studio") return { icon: Disc3, tone: "violet", box: "border-[#4c3880]/60 bg-[#1c1433]/70 text-violet" };
-  if (id === "builtin:dj-master-headphones") return { icon: Headphones, tone: "cyan", box: "border-[#1a5169]/60 bg-[#0a2230]/70 text-cyanish" };
+  if (id === "builtin:master-headphones") return { icon: Headphones, tone: "cyan", box: "border-[#1a5169]/60 bg-[#0a2230]/70 text-cyanish" };
   if (id === "builtin:recording-studio") return { icon: Mic2, tone: "mint", box: "border-[#1a5b49]/60 bg-[#0a2a22]/70 text-mint" };
   if (id === "builtin:podcast-studio") return { icon: Podcast, tone: "amber", box: "border-[#6b4b1b]/60 bg-[#2c200d]/70 text-amber" };
   if (id === "builtin:radio-broadcast") return { icon: RadioTower, tone: "cyan", box: "border-[#1a5169]/60 bg-[#0a2230]/70 text-cyanish" };
@@ -74,7 +74,7 @@ function configSummary(c: EngineConfig) {
 }
 
 function builtinOrder(p: Profile): number {
-  const order = ["general-desktop", "dj-studio", "dj-master-headphones", "recording-studio", "podcast-studio", "radio-broadcast", "live-performance"];
+  const order = ["general-desktop", "dj-studio", "master-headphones", "recording-studio", "podcast-studio", "radio-broadcast", "live-performance"];
   const i = order.indexOf(p.id.replace("builtin:", ""));
   return i < 0 ? 99 : i;
 }
