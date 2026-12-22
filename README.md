@@ -42,7 +42,7 @@ The engine uses the native Linux audio stack. It does not implement the Windows 
 | Device management | Device discovery, PipeWire virtual devices and disconnect recovery |
 | Clocking | Multi-device aggregation with adaptive resampling for independent clocks |
 | Monitoring | Peak/RMS meters, DSP load, XRUN history, clock drift and ring-buffer status |
-| Profiles | Six built-in templates plus custom profile import, export and management |
+| Profiles | Seven built-in templates plus custom profile import, export and management |
 | Diagnostics | System reports, optimisation audits and real-time scheduling status |
 
 ## Getting started

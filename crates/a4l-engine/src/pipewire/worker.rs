@@ -258,9 +258,12 @@ unsafe extern "C" fn on_process(data: *mut c_void) {
                 counters.ring_fill.store(producer.fill_frames() as u32, Ordering::Relaxed);
                 counters.locked.store(true, Ordering::Relaxed);
                 if pushed < frames && shared.started.load(Ordering::Acquire) {
-                    // Overflow while the controller is still prefilling the
-                    // ring before start is harmless headroom pressure.
-                    shared.report_overrun(idx);
+                    // Misses while the controller is still acquiring drift
+                    // lock are startup transients, not session dropouts.
+                    let c = &shared.counters[idx];
+                    if c.locked.load(Ordering::Relaxed) || c.unstable.load(Ordering::Relaxed) {
+                        shared.report_overrun(idx);
+                    }
                 }
             }
             _ => {}
